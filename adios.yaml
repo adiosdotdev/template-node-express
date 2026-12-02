@@ -1,0 +1,12 @@
+runtime:
+  name: node@24
+  health_path: /healthz
+  readiness_timeout_seconds: 120
+type: api
+scaffold_cmd: cp -rn /app/. /workspace/ && rm -f /workspace/adios.yaml
+dependency_cmd: npm ci
+start_cmd: node index.js
+port: 8080
+env:
+  NODE_ENV: production
+  PORT: "8080"
